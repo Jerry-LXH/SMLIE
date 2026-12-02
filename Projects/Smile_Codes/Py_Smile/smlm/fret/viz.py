@@ -234,12 +234,13 @@ def plot_efficiency(results, ax=None, *, bins=30, show_don=False, title=None):
     return ax
 
 
-def plot_efficiency_vs_brightness(results, ax=None, *, key='IA_pre', nbins=5):
+def plot_efficiency_vs_brightness(results, ax=None, *, key='IA_pre', nbins=5,
+                                  color='tab:purple'):
     """E vs 亮度: 检查暗分子是否给出系统性偏差。
 
     ``key`` 可以是 :class:`~smlm.fret.datatypes.FretResult` 的任一字段, 常用
     ``IA_pre`` (受体亮度) / ``ID_post`` (去淬灭后供体) / ``snr_A``。
-    黑点 = 按亮度分位数分箱后的中位 ± p16~p84。
+    ``color`` 是散点颜色; 黑点 = 按亮度分位数分箱后的中位 ± p16~p84。
     """
     import matplotlib.pyplot as plt
 
@@ -250,7 +251,7 @@ def plot_efficiency_vs_brightness(results, ax=None, *, key='IA_pre', nbins=5):
         raise ValueError(f'{key} / E 没有有限值可画')
     x, y = x[ok], y[ok]
     ax = ax or plt.gca()
-    ax.scatter(x, y, s=14, alpha=0.55, c='tab:purple', edgecolors='none')
+    ax.scatter(x, y, s=14, alpha=0.55, c=color, edgecolors='none')
 
     edges = np.unique(np.quantile(x, np.linspace(0.0, 1.0, int(nbins) + 1)))
     for a, b in zip(edges[:-1], edges[1:]):
